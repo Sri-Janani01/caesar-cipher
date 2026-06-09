@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Caesar Cipher</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&family=Space+Mono&display=swap"
+        rel="stylesheet">
+    <style>
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            min-height: 100vh;
+            background: #0a0a0f;
+            color: #f0f0ff;
+            font-family: 'Outfit', sans-serif;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 680px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .header-icon {
+            font-size: 48px;
+            margin-bottom: 12px;
+        }
+
+        h1 {
+            font-size: 36px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            background: linear-gradient(135deg, #a78bfa, #67e8f9);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            color: #6060a0;
+            font-size: 14px;
+        }
+
+        .card {
+            background: #111118;
+            border: 1px solid #222230;
+            border-radius: 16px;
+            padding: 32px;
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #6060a0;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        textarea {
+            width: 100%;
+            background: #18181f;
+            border: 1px solid #2a2a3a;
+            border-radius: 8px;
+            color: #f0f0ff;
+            padding: 12px 14px;
+            font-size: 14px;
+            font-family: 'Space Mono', monospace;
+            resize: vertical;
+            min-height: 120px;
+            outline: none;
+            transition: border-color 0.2s;
+            margin-bottom: 20px;
+        }
+
+        textarea:focus {
+            border-color: #7c3aed;
+        }
+
+        .row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin-bottom: 20px;
+        }
+
+        .group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        input[type="number"],
+        select {
+            background: #18181f;
+            border: 1px solid #2a2a3a;
+            border-radius: 8px;
+            color: #f0f0ff;
+            padding: 10px 14px;
+            font-size: 14px;
+            font-family: 'Outfit', sans-serif;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        input[type="number"]:focus,
+        select:focus {
+            border-color: #7c3aed;
+        }
+
+        select option {
+            background: #18181f;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 13px;
+            background: linear-gradient(135deg, #7c3aed, #2563eb);
+            border: none;
+            border-radius: 8px;
+            color: white;
+            font-size: 15px;
+            font-weight: 600;
+            font-family: 'Outfit', sans-serif;
+            cursor: pointer;
+            transition: opacity 0.2s;
+            letter-spacing: 0.3px;
+        }
+
+        .btn:hover {
+            opacity: 0.85;
+        }
+
+        .result-card {
+            background: #111118;
+            border: 1px solid rgba(167, 139, 250, 0.3);
+            border-radius: 16px;
+            padding: 28px 32px;
+        }
+
+        .result-label {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #a78bfa;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+
+        .result-text {
+            font-family: 'Space Mono', monospace;
+            font-size: 18px;
+            color: #67e8f9;
+            word-break: break-all;
+            line-height: 1.6;
+            background: #18181f;
+            border-radius: 8px;
+            padding: 16px;
+            margin-bottom: 16px;
+        }
+
+        .info-row {
+            display: flex;
+            gap: 16px;
+            font-size: 12px;
+            color: #6060a0;
+            font-family: 'Space Mono', monospace;
+        }
+
+        .info-badge {
+            background: rgba(124, 58, 237, 0.1);
+            border: 1px solid rgba(124, 58, 237, 0.2);
+            color: #a78bfa;
+            padding: 3px 10px;
+            border-radius: 99px;
+        }
+
+        .how-it-works {
+            margin-top: 20px;
+            padding: 20px;
+            background: rgba(103, 232, 249, 0.05);
+            border: 1px solid rgba(103, 232, 249, 0.1);
+            border-radius: 10px;
+            font-size: 13px;
+            color: #6060a0;
+            line-height: 1.7;
+        }
+
+        .how-it-works strong {
+            color: #67e8f9;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="header-icon">🔐</div>
+            <h1>Caesar Cipher</h1>
+            <p class="subtitle">Encrypt and decrypt messages using the Caesar cipher algorithm</p>
+        </div>
+
+        <div class="card">
+            <form method="POST">
+                <label>Your Message</label>
+                <textarea name="message" placeholder="Type your message here...">{{ message }}</textarea>
+
+                <div class="row">
+                    <div class="group">
+                        <label>Shift Key (1–25)</label>
+                        <input type="number" name="shift" min="1" max="25" value="{{ shift }}" />
+                    </div>
+                    <div class="group">
+                        <label>Mode</label>
+                        <select name="mode">
+                            <option value="encrypt" {% if mode=='encrypt' %}selected{% endif %}>🔒 Encrypt</option>
+                            <option value="decrypt" {% if mode=='decrypt' %}selected{% endif %}>🔓 Decrypt</option>
+                        </select>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn">
+                    {% if mode == 'decrypt' %}🔓 Decrypt Message{% else %}🔒 Encrypt Message{% endif %}
+                </button>
+            </form>
+        </div>
+
+        {% if result %}
+        <div class="result-card">
+            <div class="result-label">
+                {% if mode == 'decrypt' %}Decrypted Message{% else %}Encrypted Message{% endif %}
+            </div>
+            <div class="result-text">{{ result }}</div>
+            <div class="info-row">
+                <span class="info-badge">Shift: {{ shift }}</span>
+                <span class="info-badge">Mode: {{ mode }}</span>
+                <span class="info-badge">Length: {{ result|length }} chars</span>
+            </div>
+        </div>
+        {% endif %}
+
+        <div class="how-it-works">
+            <strong>How it works:</strong> Caesar Cipher shifts each letter by a fixed number.
+            With shift 3: <strong>A → D</strong>, <strong>B → E</strong>, <strong>Z → C</strong>.
+            To decrypt, use the same shift in decrypt mode!
+        </div>
+    </div>
+</body>
+
+</html>
