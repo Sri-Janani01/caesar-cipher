@@ -13,7 +13,7 @@
 
 ## 📸 Preview
 
-*(Add a screenshot here)*
+<img width="612" height="358" alt="Screenshot 2026-06-09 at 8 19 36 PM" src="https://github.com/user-attachments/assets/273a4f3a-9926-4acc-a2e0-460e98cbc666" />
 
 ---
 
